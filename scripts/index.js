@@ -63,3 +63,16 @@ function handleOpenEditModal() {
   fillProfileForm();
   openModal(editProfilePopup);
 }
+
+const profileForm = document.querySelector("#edit-profile-form");
+
+function handleProfileFormSubmit(evt) {
+  evt.preventDefault();
+
+  profileName.textContent = inputProfileName.value;
+  profileDescription.textContent = inputProfileDescription.value;
+
+  closeModal(editProfilePopup);
+}
+
+profileForm.addEventListener("submit", handleProfileFormSubmit);
