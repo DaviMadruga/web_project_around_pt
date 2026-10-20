@@ -41,10 +41,25 @@ function closeModal(modal) {
   modal.classList.remove("popup_is-opened");
 }
 
-editButton.addEventListener("click", function () {
-  openModal(editProfilePopup);
-});
+editButton.addEventListener("click", handleOpenEditModal);
 
 editProfileCloseButton.addEventListener("click", function () {
   closeModal(editProfilePopup);
 });
+
+const profileName = document.querySelector(".profile__title");
+const profileDescription = document.querySelector(".profile__description");
+const inputProfileName = document.querySelector(".popup__input_type_name");
+const inputProfileDescription = document.querySelector(
+  ".popup__input_type_description",
+);
+
+function fillProfileForm() {
+  inputProfileName.value = profileName.textContent;
+  inputProfileDescription.value = profileDescription.textContent;
+}
+
+function handleOpenEditModal() {
+  fillProfileForm();
+  openModal(editProfilePopup);
+}
