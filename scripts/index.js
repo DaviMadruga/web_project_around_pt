@@ -28,3 +28,23 @@ const initialCards = [
 initialCards.forEach(function (card) {
   console.log(card.name);
 });
+
+const editProfilePopup = document.querySelector("#edit-popup");
+const editButton = document.querySelector(".profile__edit-button");
+const editProfileCloseButton = editProfilePopup.querySelector(".popup__close");
+
+function openModal(modal) {
+  modal.classList.add("popup_is-opened");
+}
+
+function closeModal(modal) {
+  modal.classList.remove("popup_is-opened");
+}
+
+editButton.addEventListener("click", function () {
+  openModal(editProfilePopup);
+});
+
+editProfileCloseButton.addEventListener("click", function () {
+  closeModal(editProfilePopup);
+});
