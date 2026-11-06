@@ -35,10 +35,12 @@ const editProfileCloseButton = editProfilePopup.querySelector(".popup__close");
 
 function openModal(modal) {
   modal.classList.add("popup_is-opened");
+  document.addEventListener("keydown", handleEscClose);
 }
 
 function closeModal(modal) {
   modal.classList.remove("popup_is-opened");
+  document.removeEventListener("keydown", handleEscClose);
 }
 
 editButton.addEventListener("click", handleOpenEditModal);
@@ -61,6 +63,9 @@ function fillProfileForm() {
 
 function handleOpenEditModal() {
   fillProfileForm();
+  checkInputValidity(nameInput, nameError);
+  checkInputValidity(descriptionInput, descriptionError);
+  toggleSubmitButton(profileForm, submitButton);
   openModal(editProfilePopup);
 }
 
@@ -68,6 +73,10 @@ const profileForm = document.querySelector("#edit-profile-form");
 
 function handleProfileFormSubmit(evt) {
   evt.preventDefault();
+
+  if (!profileForm.checkValidity()) {
+    return;
+  }
 
   profileName.textContent = inputProfileName.value;
   profileDescription.textContent = inputProfileDescription.value;
@@ -97,10 +106,7 @@ imagePopupCloseButton.addEventListener("click", function () {
   closeModal(imagePopup);
 });
 
-function getCardElement(
-  name = "Lugar sem nome",
-  link = "./images/placeholder.jpg",
-) {
+function getCardElement(name, link) {
   const cardElement = cardTemplate.content
     .querySelector(".card")
     .cloneNode(true);
@@ -152,6 +158,7 @@ const addCardPopup = document.querySelector("#new-card-popup");
 const addCardCloseButton = addCardPopup.querySelector(".popup__close");
 
 addCardButton.addEventListener("click", function () {
+  toggleSubmitButton(addCardForm, addCardSubmitButton);
   openModal(addCardPopup);
 });
 
@@ -168,6 +175,10 @@ const cardLinkFormInput = addCardForm.querySelector(".popup__input_type_url");
 function handleCardFormSubmit(evt) {
   evt.preventDefault();
 
+  if (!addCardForm.checkValidity()) {
+    return;
+  }
+
   const cardName = cardNameFormInput.value;
   const cardLink = cardLinkFormInput.value;
 
@@ -179,3 +190,77 @@ function handleCardFormSubmit(evt) {
 }
 
 addCardForm.addEventListener("submit", handleCardFormSubmit);
+
+const nameInput = document.querySelector("#profile-name");
+const nameError = document.querySelector("#profile-name-error");
+const descriptionInput = document.querySelector("#profile-description");
+const descriptionError = document.querySelector("#profile-description-error");
+const submitButton = profileForm.querySelector(".popup__button");
+
+const cardNameInput = document.querySelector("#card-name");
+const cardNameError = document.querySelector("#card-name-error");
+const cardLinkInput = document.querySelector("#card-link");
+const cardLinkError = document.querySelector("#card-link-error");
+const addCardSubmitButton = addCardForm.querySelector(".popup__button");
+
+function checkInputValidity(input, errorElement) {
+  if (!input.validity.valid) {
+    errorElement.textContent = input.validationMessage;
+    errorElement.classList.add("popup__error_visible");
+    input.classList.add("popup__input_type_error");
+  } else {
+    errorElement.textContent = "";
+    errorElement.classList.remove("popup__error_visible");
+    input.classList.remove("popup__input_type_error");
+  }
+}
+
+function toggleSubmitButton(form, button) {
+  if (!form.checkValidity()) {
+    button.disabled = true;
+    button.classList.add("popup__button_disabled");
+  } else {
+    button.disabled = false;
+    button.classList.remove("popup__button_disabled");
+  }
+}
+
+nameInput.addEventListener("input", function () {
+  checkInputValidity(nameInput, nameError);
+  toggleSubmitButton(profileForm, submitButton);
+});
+
+descriptionInput.addEventListener("input", function () {
+  checkInputValidity(descriptionInput, descriptionError);
+  toggleSubmitButton(profileForm, submitButton);
+});
+
+cardNameInput.addEventListener("input", function () {
+  checkInputValidity(cardNameInput, cardNameError);
+  toggleSubmitButton(addCardForm, addCardSubmitButton);
+});
+
+cardLinkInput.addEventListener("input", function () {
+  checkInputValidity(cardLinkInput, cardLinkError);
+  toggleSubmitButton(addCardForm, addCardSubmitButton);
+});
+
+function handleOverlayClick(evt) {
+  if (evt.target === evt.currentTarget) {
+    closeModal(evt.currentTarget);
+  }
+}
+
+editProfilePopup.addEventListener("click", handleOverlayClick);
+addCardPopup.addEventListener("click", handleOverlayClick);
+imagePopup.addEventListener("click", handleOverlayClick);
+
+function handleEscClose(evt) {
+  if (evt.key === "Escape") {
+    const openedPopup = document.querySelector(".popup_is-opened");
+
+    if (openedPopup) {
+      closeModal(openedPopup);
+    }
+  }
+}
