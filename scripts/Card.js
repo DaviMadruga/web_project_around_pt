@@ -1,9 +1,9 @@
 class Card {
-  constructor(name, link, templateSelector, handleImageClick) {
+  constructor(name, link, templateSelector, handleCardClick) {
     this.name = name;
     this.link = link;
     this.templateSelector = templateSelector;
-    this.handleImageClick = handleImageClick;
+    this._handleCardClick = handleCardClick;
   }
 
   _getTemplate() {
@@ -43,7 +43,7 @@ class Card {
     });
 
     this._cardImage.addEventListener("click", () => {
-      this._handleImageClick();
+      this._handleCardClick(this.name, this.link);
     });
   }
 
@@ -53,10 +53,6 @@ class Card {
 
   _handleDeleteClick() {
     this._element.remove();
-  }
-
-  _handleImageClick() {
-    this.handleImageClick(this.name, this.link);
   }
 }
 

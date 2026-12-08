@@ -43,6 +43,7 @@ class FormValidator {
         this._toggleSubmitButton();
       });
     });
+    this._toggleSubmitButton();
   }
 }
 
