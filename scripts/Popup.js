@@ -16,7 +16,7 @@ class Popup {
   }
 
   _handleEscClose(evt) {
-    if (evt.Key === "Escape") {
+    if (evt.key === "Escape") {
       this.close();
     }
   }
