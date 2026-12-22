@@ -36,6 +36,21 @@ class FormValidator {
     }
   }
 
+  resetValidation() {
+    this._inputList.forEach((input) => {
+      const errorElement = this.formElement.querySelector(`#${input.id}-error`);
+
+      input.classList.remove(this.config.inputErrorClass);
+
+      if (errorElement) {
+        errorElement.textContent = "";
+        errorElement.classList.remove(this.config.errorClass);
+      }
+    });
+
+    this._toggleSubmitButton();
+  }
+
   setEventListeners() {
     this._inputList.forEach((input) => {
       input.addEventListener("input", () => {
