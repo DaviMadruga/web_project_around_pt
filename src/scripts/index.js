@@ -6,12 +6,17 @@ import PopupWithForm from "./PopupWithForm.js";
 import PopupWithImage from "./PopupWithImage.js";
 import PopupWithConfirmation from "./PopupWithConfirmation.js";
 import Api from "./Api.js";
+import { API_TOKEN } from "./config.local.js";
+
+if (!API_TOKEN.trim()) {
+  throw new Error("Defina API_TOKEN em src/scripts/config.local.js.");
+}
 
 // Conecta API
 const BASE_URL = "https://around-api.pt-br.tripleten-services.com/v1";
 
 const API_HEADERS = {
-  authorization: "541d6b2c-004d-4a1d-b84d-8661fbbc1c22",
+  authorization: API_TOKEN,
   "Content-Type": "application/json",
 };
 
